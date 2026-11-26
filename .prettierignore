@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+src/types/database.ts
+supabase/.temp
+PRD.md
+CLAUDE.md
+.claude
+skills-lock.json
