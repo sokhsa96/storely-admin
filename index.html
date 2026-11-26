@@ -6,6 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Storely Admin: bilingual dashboard for a fragrance store." />
     <title>Storely Admin</title>
+    <script>
+      // Apply saved theme, language and direction before first paint (no flash).
+      // Reads the same localStorage key as src/stores/ui-store.ts.
+      ;(function () {
+        var state = {}
+        try {
+          state = (JSON.parse(localStorage.getItem('storely-ui')) || {}).state || {}
+        } catch (e) {}
+        var root = document.documentElement
+        var lang =
+          state.language || (navigator.language.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en')
+        root.lang = lang
+        root.dir = lang === 'ar' ? 'rtl' : 'ltr'
+        var theme = state.theme || 'system'
+        var dark =
+          theme === 'dark' ||
+          (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) root.classList.add('dark')
+        root.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,10 +1,44 @@
 import '@testing-library/jest-dom/vitest'
 
 import { cleanup } from '@testing-library/react'
-import { afterEach } from 'vitest'
+import { afterEach, vi } from 'vitest'
 
 import '@/i18n'
+import { i18n } from '@/i18n'
 
-afterEach(() => {
+// Every test starts signed out. Tests that need a user call `mockSignedIn()`
+// from `src/test/auth.ts`. Mocking the feature api (not Supabase internals)
+// keeps tests independent of the network and of supabase-js.
+vi.mock('@/features/auth/api', () => ({
+  signIn: vi.fn(),
+  signOut: vi.fn(() => Promise.resolve()),
+  getSession: vi.fn(() => Promise.resolve(null)),
+  onAuthStateChange: vi.fn(() => () => {}),
+  getProfile: vi.fn(),
+}))
+
+vi.mock('@/features/orders/api', () => ({
+  getPendingOrdersCount: vi.fn(() => Promise.resolve(0)),
+}))
+
+// jsdom lacks matchMedia (used by the theme and the sidebar's mobile check).
+Object.defineProperty(window, 'matchMedia', {
+  writable: true,
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }),
+})
+
+afterEach(async () => {
   cleanup()
+  // Restores each vi.fn() to the default implementation above.
+  vi.resetAllMocks()
+  await i18n.changeLanguage('en')
 })

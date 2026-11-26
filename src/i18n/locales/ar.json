@@ -1,7 +1,138 @@
 {
   "app": {
     "name": "ستورلي - لوحة التحكم",
-    "tagline": "لوحة تحكم لمتجر عطور ثنائي اللغة",
-    "comingSoon": "اكتمل إعداد المشروع. ستتوفر الميزات في المراحل القادمة."
+    "shortName": "ستورلي",
+    "tagline": "لوحة تحكم متجر العطور"
+  },
+  "nav": {
+    "label": "التنقل الرئيسي",
+    "overview": "نظرة عامة",
+    "products": "المنتجات",
+    "categories": "الفئات",
+    "orders": "الطلبات",
+    "customers": "العملاء",
+    "team": "الفريق",
+    "settings": "الإعدادات",
+    "pendingOrders_zero": "لا توجد طلبات قيد الانتظار",
+    "pendingOrders_one": "طلب واحد قيد الانتظار",
+    "pendingOrders_two": "طلبان قيد الانتظار",
+    "pendingOrders_few": "{{count}} طلبات قيد الانتظار",
+    "pendingOrders_many": "{{count}} طلبًا قيد الانتظار",
+    "pendingOrders_other": "{{count}} طلب قيد الانتظار"
+  },
+  "header": {
+    "skipToContent": "انتقل إلى المحتوى",
+    "toggleSidebar": "إظهار أو إخفاء القائمة الجانبية",
+    "breadcrumb": "مسار التنقل",
+    "language": "اللغة",
+    "switchLanguage": "التبديل إلى الإنجليزية",
+    "theme": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeSystem": "حسب النظام",
+    "userMenu": "قائمة الحساب",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج"
+  },
+  "roles": {
+    "admin": "مدير",
+    "staff": "موظف"
+  },
+  "auth": {
+    "title": "تسجيل الدخول",
+    "subtitle": "أهلًا بعودتك. سجّل الدخول لإدارة متجرك.",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول…",
+    "demoTitle": "جرّب النسخة التجريبية",
+    "demoDescription": "استخدم أحد هذين الحسابين لاستكشاف لوحة التحكم.",
+    "fill": "تعبئة",
+    "fillAccount": "تعبئة حساب {{role}}",
+    "demoReset": "تتم إعادة تعيين البيانات التجريبية كل ليلة.",
+    "loggedOut": "تم تسجيل خروجك.",
+    "loadingSession": "جارٍ التحقق من الجلسة…",
+    "validation": {
+      "emailRequired": "أدخل بريدك الإلكتروني.",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "passwordRequired": "أدخل كلمة المرور."
+    }
+  },
+  "errors": {
+    "permission": "ليست لديك صلاحية للقيام بذلك.",
+    "conflict": "هذه القيمة موجودة مسبقًا.",
+    "inUse": "هذا العنصر مستخدم في مكان آخر ولا يمكن حذفه.",
+    "notFound": "لم نعثر على ما تبحث عنه.",
+    "validation": "بعض البيانات غير صحيحة. يرجى مراجعتها والمحاولة مرة أخرى.",
+    "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "network": "تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.",
+    "unknown": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "invalidStatusTransition": "تغيير الحالة هذا غير مسموح.",
+    "insufficientStock": "المخزون غير كافٍ لهذا الطلب.",
+    "productInactive": "هذا المنتج غير نشط.",
+    "lastAdmin": "يجب أن يبقى في المتجر مدير واحد على الأقل."
+  },
+  "common": {
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "loading": "جارٍ التحميل…",
+    "goHome": "الذهاب إلى النظرة العامة",
+    "actions": "الإجراءات",
+    "comingInPhase": "ستتوفر هذه الصفحة في المرحلة {{phase}}."
+  },
+  "table": {
+    "rowsPerPage": "عدد الصفوف",
+    "pageOf": "صفحة {{page}} من {{pageCount}}",
+    "totalRows_zero": "لا توجد نتائج",
+    "totalRows_one": "نتيجة واحدة",
+    "totalRows_two": "نتيجتان",
+    "totalRows_few": "{{formattedCount}} نتائج",
+    "totalRows_many": "{{formattedCount}} نتيجة",
+    "totalRows_other": "{{formattedCount}} نتيجة",
+    "firstPage": "الصفحة الأولى",
+    "previousPage": "الصفحة السابقة",
+    "nextPage": "الصفحة التالية",
+    "lastPage": "الصفحة الأخيرة",
+    "sortBy": "الترتيب حسب {{column}}",
+    "sortedAscending": "مرتب تصاعديًا",
+    "sortedDescending": "مرتب تنازليًا",
+    "noResults": "لا توجد نتائج."
+  },
+  "states": {
+    "errorTitle": "تعذّر تحميل البيانات",
+    "emptyTitle": "لا يوجد شيء هنا بعد"
+  },
+  "orderStatus": {
+    "pending": "قيد الانتظار",
+    "processing": "قيد التجهيز",
+    "shipped": "تم الشحن",
+    "delivered": "تم التوصيل",
+    "cancelled": "ملغي"
+  },
+  "pages": {
+    "overview": { "description": "المبيعات والطلبات والمخزون في لمحة." },
+    "products": { "description": "إدارة المنتجات والأسعار والمخزون." },
+    "categories": { "description": "تنظيم المنتجات في فئات." },
+    "orders": { "description": "متابعة طلبات العملاء وتحديثها." },
+    "customers": { "description": "تعرّف على عملاء متجرك." },
+    "team": { "description": "إدارة أعضاء الفريق وأدوارهم." },
+    "settings": { "description": "ملفك الشخصي وتفضيلاتك." },
+    "notFound": {
+      "title": "الصفحة غير موجودة",
+      "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
+    },
+    "forbidden": {
+      "title": "تم رفض الوصول",
+      "description": "ليست لديك صلاحية لعرض هذه الصفحة. اطلب من المدير منحك الصلاحية إذا احتجت إليها."
+    },
+    "crash": {
+      "title": "حدث خطأ ما",
+      "description": "حدث خطأ غير متوقع. عادةً ما تحل إعادة تحميل الصفحة المشكلة.",
+      "reload": "إعادة تحميل الصفحة"
+    }
   }
 }

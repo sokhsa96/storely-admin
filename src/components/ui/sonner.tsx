@@ -1,21 +1,24 @@
-'use client'
-
-import { useTheme } from 'next-themes'
-import { Toaster as Sonner, type ToasterProps } from 'sonner'
 import {
   CircleCheckIcon,
   InfoIcon,
-  TriangleAlertIcon,
-  OctagonXIcon,
   Loader2Icon,
+  OctagonXIcon,
+  TriangleAlertIcon,
 } from 'lucide-react'
+import { Toaster as Sonner, type ToasterProps } from 'sonner'
 
+import { getDirection } from '@/i18n/languages'
+import { useUiStore } from '@/stores/ui-store'
+
+// Storely: reads theme and direction from our UI store instead of next-themes.
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = 'system' } = useTheme()
+  const theme = useUiStore((state) => state.theme)
+  const language = useUiStore((state) => state.language)
 
   return (
     <Sonner
-      theme={theme as ToasterProps['theme']}
+      theme={theme}
+      dir={getDirection(language)}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

@@ -1,7 +1,130 @@
 {
   "app": {
     "name": "Storely Admin",
-    "tagline": "Dashboard for a bilingual fragrance store",
-    "comingSoon": "Project setup is complete. Features arrive in the next phases."
+    "shortName": "Storely",
+    "tagline": "Fragrance store dashboard"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "overview": "Overview",
+    "products": "Products",
+    "categories": "Categories",
+    "orders": "Orders",
+    "customers": "Customers",
+    "team": "Team",
+    "settings": "Settings",
+    "pendingOrders_one": "{{count}} pending order",
+    "pendingOrders_other": "{{count}} pending orders"
+  },
+  "header": {
+    "skipToContent": "Skip to content",
+    "toggleSidebar": "Toggle sidebar",
+    "breadcrumb": "Breadcrumb",
+    "language": "Language",
+    "switchLanguage": "Switch to Arabic",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "userMenu": "Account menu",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "roles": {
+    "admin": "Admin",
+    "staff": "Staff"
+  },
+  "auth": {
+    "title": "Sign in",
+    "subtitle": "Welcome back. Sign in to manage your store.",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "demoTitle": "Try the demo",
+    "demoDescription": "Use one of these accounts to explore the dashboard.",
+    "fill": "Fill",
+    "fillAccount": "Fill the {{role}} account",
+    "demoReset": "Demo data resets every night.",
+    "loggedOut": "You have been signed out.",
+    "loadingSession": "Checking your session…",
+    "validation": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "Enter a valid email address.",
+      "passwordRequired": "Enter your password."
+    }
+  },
+  "errors": {
+    "permission": "You don't have permission to do this.",
+    "conflict": "This value already exists.",
+    "inUse": "This item is used elsewhere and can't be deleted.",
+    "notFound": "We couldn't find what you were looking for.",
+    "validation": "Some of the data isn't valid. Please check it and try again.",
+    "invalidCredentials": "The email or password is incorrect.",
+    "network": "We couldn't reach the server. Check your connection and try again.",
+    "unknown": "Something went wrong. Please try again.",
+    "invalidStatusTransition": "This status change isn't allowed.",
+    "insufficientStock": "There isn't enough stock for this order.",
+    "productInactive": "This product is not active.",
+    "lastAdmin": "The store must keep at least one admin."
+  },
+  "common": {
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "loading": "Loading…",
+    "goHome": "Go to overview",
+    "actions": "Actions",
+    "comingInPhase": "This page is coming in phase {{phase}}."
+  },
+  "table": {
+    "rowsPerPage": "Rows per page",
+    "pageOf": "Page {{page}} of {{pageCount}}",
+    "totalRows_one": "{{formattedCount}} result",
+    "totalRows_other": "{{formattedCount}} results",
+    "firstPage": "First page",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page",
+    "sortBy": "Sort by {{column}}",
+    "sortedAscending": "sorted ascending",
+    "sortedDescending": "sorted descending",
+    "noResults": "No results."
+  },
+  "states": {
+    "errorTitle": "Couldn't load this data",
+    "emptyTitle": "Nothing here yet"
+  },
+  "orderStatus": {
+    "pending": "Pending",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled"
+  },
+  "pages": {
+    "overview": { "description": "Sales, orders and stock at a glance." },
+    "products": { "description": "Manage your catalog, prices and stock." },
+    "categories": { "description": "Group products into categories." },
+    "orders": { "description": "Track and update customer orders." },
+    "customers": { "description": "See who buys from your store." },
+    "team": { "description": "Manage team members and their roles." },
+    "settings": { "description": "Your profile and preferences." },
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist or has moved."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "description": "You don't have permission to view this page. Ask an admin if you need access."
+    },
+    "crash": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. Reloading the page usually fixes it.",
+      "reload": "Reload page"
+    }
   }
 }

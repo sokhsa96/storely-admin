@@ -1,0 +1,102 @@
+import { createBrowserRouter } from 'react-router'
+
+import { RequireAuth } from '@/features/auth/require-auth'
+import { RequireRole } from '@/features/auth/require-role'
+
+import { RouteErrorPage } from './error-boundary'
+import { NotFoundPage } from './pages/not-found-page'
+
+/** Route metadata read by the breadcrumbs and the document title. */
+export interface RouteHandle {
+  /** i18n key, e.g. `nav.products`. */
+  crumb?: string
+}
+
+/**
+ * Every page is lazy-loaded so each route ships in its own chunk.
+ * `lazy` resolves to `{ Component }`, React Router's route-module shape.
+ */
+export const router = createBrowserRouter([
+  {
+    errorElement: <RouteErrorPage />,
+    children: [
+      {
+        path: '/login',
+        lazy: async () => ({ Component: (await import('@/features/auth/login-page')).LoginPage }),
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            path: '/',
+            lazy: async () => ({
+              Component: (await import('@/components/layout/app-shell')).AppShell,
+            }),
+            children: [
+              {
+                index: true,
+                handle: { crumb: 'nav.overview' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/overview/overview-page')).OverviewPage,
+                }),
+              },
+              {
+                path: 'products',
+                handle: { crumb: 'nav.products' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/products/products-page')).ProductsPage,
+                }),
+              },
+              {
+                path: 'categories',
+                handle: { crumb: 'nav.categories' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/categories/categories-page')).CategoriesPage,
+                }),
+              },
+              {
+                path: 'orders',
+                handle: { crumb: 'nav.orders' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/orders/orders-page')).OrdersPage,
+                }),
+              },
+              {
+                path: 'customers',
+                handle: { crumb: 'nav.customers' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/customers/customers-page')).CustomersPage,
+                }),
+              },
+              {
+                path: 'team',
+                handle: { crumb: 'nav.team' } satisfies RouteHandle,
+                element: <RequireRole role="admin" />,
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => ({
+                      Component: (await import('@/features/team/team-page')).TeamPage,
+                    }),
+                  },
+                ],
+              },
+              {
+                path: 'settings',
+                handle: { crumb: 'nav.settings' } satisfies RouteHandle,
+                lazy: async () => ({
+                  Component: (await import('@/features/settings/settings-page')).SettingsPage,
+                }),
+              },
+              {
+                path: '*',
+                // Static: the error boundary already bundles it, so lazy-loading gains nothing.
+                Component: NotFoundPage,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+])
