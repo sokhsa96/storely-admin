@@ -3,8 +3,9 @@ import { render, type RenderOptions } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactElement, ReactNode } from 'react'
 import { I18nextProvider } from 'react-i18next'
-import { MemoryRouter } from 'react-router'
+import { createMemoryRouter, RouterProvider } from 'react-router'
 
+import { Toaster } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/features/auth/auth-provider'
 
@@ -28,20 +29,23 @@ export function createTestQueryClient() {
 
 /**
  * Renders `ui` inside the providers the app uses: TanStack Query, i18n,
- * tooltips, auth (backed by the mocked auth api) and an in-memory router.
+ * tooltips, toasts, auth (backed by the mocked auth api) and an in-memory *data*
+ * router (so `useBlocker` works). `ui` is mounted on a catch-all route, so it
+ * can contain its own `<Routes>`. Use the returned `router` to check the URL.
  */
 export function renderWithProviders(
   ui: ReactElement,
   { route = '/', queryClient = createTestQueryClient(), ...options }: ProviderOptions = {},
 ) {
-  function Wrapper({ children }: { children: ReactNode }) {
+  const router = createMemoryRouter([{ path: '*', element: ui }], { initialEntries: [route] })
+
+  function Providers({ children }: { children: ReactNode }) {
     return (
       <QueryClientProvider client={queryClient}>
         <I18nextProvider i18n={i18n}>
           <TooltipProvider>
-            <AuthProvider>
-              <MemoryRouter initialEntries={[route]}>{children}</MemoryRouter>
-            </AuthProvider>
+            <AuthProvider>{children}</AuthProvider>
+            <Toaster />
           </TooltipProvider>
         </I18nextProvider>
       </QueryClientProvider>
@@ -51,6 +55,7 @@ export function renderWithProviders(
   return {
     user: userEvent.setup(),
     queryClient,
-    ...render(ui, { wrapper: Wrapper, ...options }),
+    router,
+    ...render(<RouterProvider router={router} />, { wrapper: Providers, ...options }),
   }
 }

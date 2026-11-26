@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 
+import { FullPageLoader } from '@/components/shared/full-page-loader'
 import { RequireAuth } from '@/features/auth/require-auth'
 import { RequireRole } from '@/features/auth/require-role'
 
@@ -19,6 +20,8 @@ export interface RouteHandle {
 export const router = createBrowserRouter([
   {
     errorElement: <RouteErrorPage />,
+    // Shown while the first lazy route loads.
+    hydrateFallbackElement: <FullPageLoader />,
     children: [
       {
         path: '/login',
@@ -43,9 +46,30 @@ export const router = createBrowserRouter([
               {
                 path: 'products',
                 handle: { crumb: 'nav.products' } satisfies RouteHandle,
-                lazy: async () => ({
-                  Component: (await import('@/features/products/products-page')).ProductsPage,
-                }),
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => ({
+                      Component: (await import('@/features/products/products-page')).ProductsPage,
+                    }),
+                  },
+                  {
+                    path: 'new',
+                    handle: { crumb: 'products.newTitle' } satisfies RouteHandle,
+                    lazy: async () => ({
+                      Component: (await import('@/features/products/product-form-page'))
+                        .ProductFormPage,
+                    }),
+                  },
+                  {
+                    path: ':id',
+                    handle: { crumb: 'products.editTitle' } satisfies RouteHandle,
+                    lazy: async () => ({
+                      Component: (await import('@/features/products/product-form-page'))
+                        .ProductFormPage,
+                    }),
+                  },
+                ],
               },
               {
                 path: 'categories',

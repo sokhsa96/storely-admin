@@ -37,12 +37,12 @@ export function AppShell() {
         {t('header.skipToContent')}
       </a>
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <AppHeader />
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex flex-1 flex-col p-4 outline-none md:p-6"
+          className="flex min-w-0 flex-1 flex-col p-4 outline-none md:p-6"
         >
           <Suspense fallback={<FullPageLoader className="min-h-0 flex-1" />}>
             <Outlet />

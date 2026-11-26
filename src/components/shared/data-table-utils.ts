@@ -1,6 +1,7 @@
 import {
   createColumnHelper,
   rowPaginationFeature,
+  rowSelectionFeature,
   rowSortingFeature,
   tableFeatures,
   type RowData,
@@ -11,7 +12,11 @@ import {
  * Features every DataTable uses. Defined once at module scope because
  * TanStack Table v9 expects a stable `features` object.
  */
-export const dataTableFeatures = tableFeatures({ rowPaginationFeature, rowSortingFeature })
+export const dataTableFeatures = tableFeatures({
+  rowPaginationFeature,
+  rowSortingFeature,
+  rowSelectionFeature,
+})
 
 export type DataTableFeatures = typeof dataTableFeatures
 

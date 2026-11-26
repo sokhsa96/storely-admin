@@ -82,7 +82,24 @@
     "loading": "جارٍ التحميل…",
     "goHome": "الذهاب إلى النظرة العامة",
     "actions": "الإجراءات",
-    "comingInPhase": "ستتوفر هذه الصفحة في المرحلة {{phase}}."
+    "comingInPhase": "ستتوفر هذه الصفحة في المرحلة {{phase}}.",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ…",
+    "edit": "تعديل",
+    "all": "الكل",
+    "clearFilters": "مسح عوامل التصفية",
+    "search": "بحث",
+    "activate": "تفعيل",
+    "deactivate": "إيقاف",
+    "rowActions": "إجراءات {{name}}",
+    "selected_zero": "لم يُحدَّد شيء",
+    "selected_one": "عنصر واحد محدد",
+    "selected_two": "عنصران محددان",
+    "selected_few": "{{formattedCount}} عناصر محددة",
+    "selected_many": "{{formattedCount}} عنصرًا محددًا",
+    "selected_other": "{{formattedCount}} عنصر محدد",
+    "clearSelection": "إلغاء التحديد",
+    "backTo": "العودة إلى {{page}}"
   },
   "table": {
     "rowsPerPage": "عدد الصفوف",
@@ -100,7 +117,10 @@
     "sortBy": "الترتيب حسب {{column}}",
     "sortedAscending": "مرتب تصاعديًا",
     "sortedDescending": "مرتب تنازليًا",
-    "noResults": "لا توجد نتائج."
+    "noResults": "لا توجد نتائج.",
+    "selectAll": "تحديد كل الصفوف في هذه الصفحة",
+    "selectRow": "تحديد الصف",
+    "selectRowNamed": "تحديد {{name}}"
   },
   "states": {
     "errorTitle": "تعذّر تحميل البيانات",
@@ -114,13 +134,27 @@
     "cancelled": "ملغي"
   },
   "pages": {
-    "overview": { "description": "المبيعات والطلبات والمخزون في لمحة." },
-    "products": { "description": "إدارة المنتجات والأسعار والمخزون." },
-    "categories": { "description": "تنظيم المنتجات في فئات." },
-    "orders": { "description": "متابعة طلبات العملاء وتحديثها." },
-    "customers": { "description": "تعرّف على عملاء متجرك." },
-    "team": { "description": "إدارة أعضاء الفريق وأدوارهم." },
-    "settings": { "description": "ملفك الشخصي وتفضيلاتك." },
+    "overview": {
+      "description": "المبيعات والطلبات والمخزون في لمحة."
+    },
+    "products": {
+      "description": "إدارة المنتجات والأسعار والمخزون."
+    },
+    "categories": {
+      "description": "تنظيم المنتجات في فئات."
+    },
+    "orders": {
+      "description": "متابعة طلبات العملاء وتحديثها."
+    },
+    "customers": {
+      "description": "تعرّف على عملاء متجرك."
+    },
+    "team": {
+      "description": "إدارة أعضاء الفريق وأدوارهم."
+    },
+    "settings": {
+      "description": "ملفك الشخصي وتفضيلاتك."
+    },
     "notFound": {
       "title": "الصفحة غير موجودة",
       "description": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
@@ -133,6 +167,177 @@
       "title": "حدث خطأ ما",
       "description": "حدث خطأ غير متوقع. عادةً ما تحل إعادة تحميل الصفحة المشكلة.",
       "reload": "إعادة تحميل الصفحة"
+    }
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب.",
+    "tooLong": "النص طويل جدًا.",
+    "tooLarge": "الرقم كبير جدًا.",
+    "money": "أدخل مبلغًا مثل 120 أو 120.50.",
+    "wholeNumber": "أدخل رقمًا صحيحًا (0 أو أكثر).",
+    "positive": "أدخل رقمًا أكبر من 0.",
+    "slugFormat": "استخدم أحرفًا إنجليزية صغيرة وأرقامًا وشرطات مفردة (مثل oud-oils)."
+  },
+  "unsavedChanges": {
+    "title": "تجاهل التغييرات غير المحفوظة؟",
+    "description": "لديك تغييرات لم تُحفظ بعد. إذا غادرت الآن فستفقدها.",
+    "discard": "تجاهل ومغادرة"
+  },
+  "categories": {
+    "add": "إضافة فئة",
+    "edit": "تعديل الفئة",
+    "newTitle": "فئة جديدة",
+    "dialogDescription": "تظهر الأسماء في لوحة التحكم والمتجر. يُستخدم المعرّف في روابط المتجر.",
+    "nameEn": "الاسم (بالإنجليزية)",
+    "nameAr": "الاسم (بالعربية)",
+    "slug": "المعرّف (Slug)",
+    "slugHint": "يُنشأ من الاسم الإنجليزي ويمكنك تغييره.",
+    "productCount": "المنتجات",
+    "readOnly": "المدير وحده يمكنه إضافة الفئات أو تعديلها أو حذفها.",
+    "empty": {
+      "title": "لا توجد فئات بعد",
+      "description": "أنشئ فئة لتبدأ بتنظيم المنتجات."
+    },
+    "created": "تم إنشاء الفئة.",
+    "updated": "تم تحديث الفئة.",
+    "deleted": "تم حذف الفئة.",
+    "deleteTitle": "حذف «{{name}}»؟",
+    "deleteDescription": "لا يمكن التراجع عن هذا الإجراء.",
+    "deleteBlocked_zero": "لا يمكن حذف «{{name}}».",
+    "deleteBlocked_one": "تحتوي «{{name}}» على منتج واحد. انقله أو احذفه أولًا.",
+    "deleteBlocked_two": "تحتوي «{{name}}» على منتجين. انقلهما أو احذفهما أولًا.",
+    "deleteBlocked_few": "تحتوي «{{name}}» على {{formattedCount}} منتجات. انقلها أو احذفها أولًا.",
+    "deleteBlocked_many": "تحتوي «{{name}}» على {{formattedCount}} منتجًا. انقلها أو احذفها أولًا.",
+    "deleteBlocked_other": "تحتوي «{{name}}» على {{formattedCount}} منتج. انقلها أو احذفها أولًا.",
+    "errors": {
+      "hasProducts": "ما زالت هذه الفئة تحتوي على منتجات. انقلها أو احذفها أولًا."
+    },
+    "validation": {
+      "slugTaken": "هذا المعرّف مستخدم في فئة أخرى."
+    }
+  },
+  "products": {
+    "add": "إضافة منتج",
+    "addFirst": "أضف منتجك الأول",
+    "newTitle": "منتج جديد",
+    "editTitle": "تعديل المنتج",
+    "newDescription": "أضف عطرًا إلى الكتالوج.",
+    "editDescription": "حدّث التفاصيل والسعر والمخزون والصورة.",
+    "searchLabel": "البحث في المنتجات",
+    "searchPlaceholder": "ابحث بالاسم أو رمز المنتج…",
+    "columns": {
+      "image": "الصورة",
+      "name": "الاسم",
+      "category": "الفئة",
+      "price": "السعر",
+      "stock": "المخزون",
+      "status": "الحالة",
+      "updated": "آخر تحديث"
+    },
+    "filters": {
+      "category": "الفئة",
+      "status": "الحالة",
+      "stock": "مستوى المخزون",
+      "allCategories": "كل الفئات",
+      "allStatuses": "كل الحالات",
+      "allStock": "كل مستويات المخزون"
+    },
+    "stockLevel": {
+      "in": "متوفر",
+      "low": "مخزون منخفض",
+      "out": "نفد المخزون"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "originalPrice": "السعر الأصلي",
+    "salePrice": "سعر التخفيض",
+    "empty": {
+      "title": "لا توجد منتجات بعد",
+      "description": "ستظهر هنا المنتجات التي تضيفها."
+    },
+    "noMatches": {
+      "title": "لا توجد منتجات مطابقة",
+      "description": "جرّب بحثًا مختلفًا أو امسح عوامل التصفية."
+    },
+    "created": "تم إنشاء المنتج.",
+    "updated": "تم حفظ المنتج.",
+    "deleted_zero": "لم يُحذف أي منتج.",
+    "deleted_one": "تم حذف المنتج.",
+    "deleted_two": "تم حذف منتجين.",
+    "deleted_few": "تم حذف {{formattedCount}} منتجات.",
+    "deleted_many": "تم حذف {{formattedCount}} منتجًا.",
+    "deleted_other": "تم حذف {{formattedCount}} منتج.",
+    "activated_zero": "لم يُفعَّل أي منتج.",
+    "activated_one": "تم تفعيل المنتج.",
+    "activated_two": "تم تفعيل منتجين.",
+    "activated_few": "تم تفعيل {{formattedCount}} منتجات.",
+    "activated_many": "تم تفعيل {{formattedCount}} منتجًا.",
+    "activated_other": "تم تفعيل {{formattedCount}} منتج.",
+    "deactivated_zero": "لم يُوقَف أي منتج.",
+    "deactivated_one": "تم إيقاف المنتج.",
+    "deactivated_two": "تم إيقاف منتجين.",
+    "deactivated_few": "تم إيقاف {{formattedCount}} منتجات.",
+    "deactivated_many": "تم إيقاف {{formattedCount}} منتجًا.",
+    "deactivated_other": "تم إيقاف {{formattedCount}} منتج.",
+    "deleteTitle": "حذف «{{name}}»؟",
+    "deleteDescription": "سيُحذف المنتج وصورته ولا يمكن التراجع. لا يمكن حذف المنتجات الموجودة في طلبات، أوقفها بدلًا من ذلك.",
+    "bulkDeleteTitle_zero": "حذف المنتجات؟",
+    "bulkDeleteTitle_one": "حذف منتج واحد؟",
+    "bulkDeleteTitle_two": "حذف منتجين؟",
+    "bulkDeleteTitle_few": "حذف {{formattedCount}} منتجات؟",
+    "bulkDeleteTitle_many": "حذف {{formattedCount}} منتجًا؟",
+    "bulkDeleteTitle_other": "حذف {{formattedCount}} منتج؟",
+    "sections": {
+      "details": "التفاصيل",
+      "pricing": "التسعير",
+      "inventory": "المخزون",
+      "image": "الصورة",
+      "organization": "التنظيم"
+    },
+    "fields": {
+      "nameEn": "الاسم (بالإنجليزية)",
+      "nameAr": "الاسم (بالعربية)",
+      "sku": "رمز المنتج (SKU)",
+      "skuHint": "أحرف إنجليزية وأرقام وشرطات، مثل STR-OUD-001.",
+      "category": "الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "price": "السعر (ر.س)",
+      "compareAtPrice": "السعر قبل الخصم (ر.س)",
+      "compareAtHint": "السعر القديم ويظهر مشطوبًا. اتركه فارغًا إن لم يكن هناك خصم.",
+      "stock": "المخزون",
+      "lowStockThreshold": "تنبيه المخزون المنخفض عند",
+      "lowStockHint": "يُعلَّم «مخزون منخفض» عند هذه الكمية أو أقل.",
+      "sizeMl": "الحجم (مل)",
+      "descriptionEn": "الوصف (بالإنجليزية)",
+      "descriptionAr": "الوصف (بالعربية)",
+      "isActive": "نشط",
+      "isActiveHint": "تظهر المنتجات النشطة فقط في المتجر."
+    },
+    "image": {
+      "choose": "اختر صورة",
+      "replace": "استبدال الصورة",
+      "remove": "إزالة الصورة",
+      "dropHere": "اسحب صورة إلى هنا",
+      "hint": "JPG أو PNG أو WebP، بحد أقصى 2 ميجابايت.",
+      "uploading": "جارٍ الرفع…",
+      "previewAlt": "معاينة صورة المنتج",
+      "none": "لا توجد صورة"
+    },
+    "validation": {
+      "skuFormat": "استخدم أحرفًا إنجليزية وأرقامًا وشرطات مفردة.",
+      "skuTaken": "رمز المنتج هذا مستخدم لمنتج آخر.",
+      "compareAtPrice": "يجب أن يكون أعلى من السعر.",
+      "imageType": "استخدم صورة JPG أو PNG أو WebP.",
+      "imageSize": "يجب ألا يتجاوز حجم الصورة 2 ميجابايت."
+    },
+    "errors": {
+      "inOrders": "هذا المنتج موجود في طلبات ولا يمكن حذفه. أوقفه بدلًا من ذلك."
+    },
+    "notFound": {
+      "title": "المنتج غير موجود",
+      "description": "ربما تم حذفه."
     }
   }
 }

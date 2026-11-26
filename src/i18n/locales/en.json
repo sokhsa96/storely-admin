@@ -78,7 +78,20 @@
     "loading": "Loading…",
     "goHome": "Go to overview",
     "actions": "Actions",
-    "comingInPhase": "This page is coming in phase {{phase}}."
+    "comingInPhase": "This page is coming in phase {{phase}}.",
+    "save": "Save",
+    "saving": "Saving…",
+    "edit": "Edit",
+    "all": "All",
+    "clearFilters": "Clear filters",
+    "search": "Search",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "rowActions": "Actions for {{name}}",
+    "selected_one": "{{formattedCount}} selected",
+    "selected_other": "{{formattedCount}} selected",
+    "clearSelection": "Clear selection",
+    "backTo": "Back to {{page}}"
   },
   "table": {
     "rowsPerPage": "Rows per page",
@@ -92,7 +105,10 @@
     "sortBy": "Sort by {{column}}",
     "sortedAscending": "sorted ascending",
     "sortedDescending": "sorted descending",
-    "noResults": "No results."
+    "noResults": "No results.",
+    "selectAll": "Select all rows on this page",
+    "selectRow": "Select row",
+    "selectRowNamed": "Select {{name}}"
   },
   "states": {
     "errorTitle": "Couldn't load this data",
@@ -106,13 +122,27 @@
     "cancelled": "Cancelled"
   },
   "pages": {
-    "overview": { "description": "Sales, orders and stock at a glance." },
-    "products": { "description": "Manage your catalog, prices and stock." },
-    "categories": { "description": "Group products into categories." },
-    "orders": { "description": "Track and update customer orders." },
-    "customers": { "description": "See who buys from your store." },
-    "team": { "description": "Manage team members and their roles." },
-    "settings": { "description": "Your profile and preferences." },
+    "overview": {
+      "description": "Sales, orders and stock at a glance."
+    },
+    "products": {
+      "description": "Manage your catalog, prices and stock."
+    },
+    "categories": {
+      "description": "Group products into categories."
+    },
+    "orders": {
+      "description": "Track and update customer orders."
+    },
+    "customers": {
+      "description": "See who buys from your store."
+    },
+    "team": {
+      "description": "Manage team members and their roles."
+    },
+    "settings": {
+      "description": "Your profile and preferences."
+    },
     "notFound": {
       "title": "Page not found",
       "description": "The page you're looking for doesn't exist or has moved."
@@ -125,6 +155,157 @@
       "title": "Something went wrong",
       "description": "An unexpected error occurred. Reloading the page usually fixes it.",
       "reload": "Reload page"
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "tooLong": "This is too long.",
+    "tooLarge": "This number is too large.",
+    "money": "Enter an amount like 120 or 120.50.",
+    "wholeNumber": "Enter a whole number (0 or more).",
+    "positive": "Enter a number greater than 0.",
+    "slugFormat": "Use lowercase letters, numbers and single hyphens (e.g. oud-oils)."
+  },
+  "unsavedChanges": {
+    "title": "Discard unsaved changes?",
+    "description": "You have changes that haven't been saved. If you leave now, they'll be lost.",
+    "discard": "Discard and leave"
+  },
+  "categories": {
+    "add": "Add category",
+    "edit": "Edit category",
+    "newTitle": "New category",
+    "dialogDescription": "Names appear in the dashboard and the storefront. The slug is used in storefront URLs.",
+    "nameEn": "Name (English)",
+    "nameAr": "Name (Arabic)",
+    "slug": "Slug",
+    "slugHint": "Generated from the English name. You can change it.",
+    "productCount": "Products",
+    "readOnly": "Only admins can add, edit or delete categories.",
+    "empty": {
+      "title": "No categories yet",
+      "description": "Create a category to start grouping products."
+    },
+    "created": "Category created.",
+    "updated": "Category updated.",
+    "deleted": "Category deleted.",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteDescription": "This can't be undone.",
+    "deleteBlocked_one": "“{{name}}” has {{formattedCount}} product. Move or delete it first.",
+    "deleteBlocked_other": "“{{name}}” has {{formattedCount}} products. Move or delete them first.",
+    "errors": {
+      "hasProducts": "This category still has products. Move or delete them first."
+    },
+    "validation": {
+      "slugTaken": "Another category already uses this slug."
+    }
+  },
+  "products": {
+    "add": "Add product",
+    "addFirst": "Add your first product",
+    "newTitle": "New product",
+    "editTitle": "Edit product",
+    "newDescription": "Add a fragrance to your catalog.",
+    "editDescription": "Update details, price, stock and image.",
+    "searchLabel": "Search products",
+    "searchPlaceholder": "Search by name or SKU…",
+    "columns": {
+      "image": "Image",
+      "name": "Name",
+      "category": "Category",
+      "price": "Price",
+      "stock": "Stock",
+      "status": "Status",
+      "updated": "Updated"
+    },
+    "filters": {
+      "category": "Category",
+      "status": "Status",
+      "stock": "Stock level",
+      "allCategories": "All categories",
+      "allStatuses": "All statuses",
+      "allStock": "All stock levels"
+    },
+    "stockLevel": {
+      "in": "In stock",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "originalPrice": "Original price",
+    "salePrice": "Sale price",
+    "empty": {
+      "title": "No products yet",
+      "description": "Products you add will appear here."
+    },
+    "noMatches": {
+      "title": "No products match your filters",
+      "description": "Try a different search or clear the filters."
+    },
+    "created": "Product created.",
+    "updated": "Product saved.",
+    "deleted_one": "Product deleted.",
+    "deleted_other": "{{formattedCount}} products deleted.",
+    "activated_one": "Product activated.",
+    "activated_other": "{{formattedCount}} products activated.",
+    "deactivated_one": "Product deactivated.",
+    "deactivated_other": "{{formattedCount}} products deactivated.",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteDescription": "The product and its image will be removed. This can't be undone. Products that appear in orders can't be deleted; deactivate them instead.",
+    "bulkDeleteTitle_one": "Delete {{formattedCount}} product?",
+    "bulkDeleteTitle_other": "Delete {{formattedCount}} products?",
+    "sections": {
+      "details": "Details",
+      "pricing": "Pricing",
+      "inventory": "Inventory",
+      "image": "Image",
+      "organization": "Organization"
+    },
+    "fields": {
+      "nameEn": "Name (English)",
+      "nameAr": "Name (Arabic)",
+      "sku": "SKU",
+      "skuHint": "Letters, numbers and hyphens, e.g. STR-OUD-001.",
+      "category": "Category",
+      "categoryPlaceholder": "Choose a category",
+      "price": "Price (SAR)",
+      "compareAtPrice": "Compare-at price (SAR)",
+      "compareAtHint": "The old price, shown struck through. Leave empty if not on sale.",
+      "stock": "Stock",
+      "lowStockThreshold": "Low stock alert at",
+      "lowStockHint": "Marked “Low stock” at or below this quantity.",
+      "sizeMl": "Size (ml)",
+      "descriptionEn": "Description (English)",
+      "descriptionAr": "Description (Arabic)",
+      "isActive": "Active",
+      "isActiveHint": "Only active products are shown in the storefront."
+    },
+    "image": {
+      "choose": "Choose image",
+      "replace": "Replace image",
+      "remove": "Remove image",
+      "dropHere": "Drag an image here",
+      "hint": "JPG, PNG or WebP, up to 2 MB.",
+      "uploading": "Uploading…",
+      "previewAlt": "Product image preview",
+      "none": "No image"
+    },
+    "validation": {
+      "skuFormat": "Use letters, numbers and single hyphens.",
+      "skuTaken": "Another product already uses this SKU.",
+      "compareAtPrice": "Must be higher than the price.",
+      "imageType": "Use a JPG, PNG or WebP image.",
+      "imageSize": "The image must be 2 MB or smaller."
+    },
+    "errors": {
+      "inOrders": "This product appears in orders, so it can't be deleted. Deactivate it instead."
+    },
+    "notFound": {
+      "title": "Product not found",
+      "description": "It may have been deleted."
     }
   }
 }

@@ -36,6 +36,18 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 })
 
+// jsdom lacks pointer capture and scrollIntoView, which Radix Select uses.
+Element.prototype.hasPointerCapture ??= () => false
+Element.prototype.releasePointerCapture ??= () => {}
+Element.prototype.scrollIntoView ??= () => {}
+
+// jsdom lacks ResizeObserver, which Radix uses to measure some controls (Switch).
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 afterEach(async () => {
   cleanup()
   // Restores each vi.fn() to the default implementation above.

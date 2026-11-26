@@ -2,6 +2,7 @@ import {
   useTable,
   type PaginationState,
   type RowData,
+  type RowSelectionState,
   type SortingState,
   type TableOptions,
   type Updater,
@@ -15,10 +16,11 @@ import {
   ChevronsLeftIcon,
   ChevronsRightIcon,
 } from 'lucide-react'
-import { useId, type ReactNode } from 'react'
+import { useId, useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import {
   Select,
   SelectContent,
@@ -38,11 +40,17 @@ import {
 import { useDirection } from '@/hooks/use-direction'
 import { formatNumber } from '@/lib/format'
 
-import { dataTableFeatures, PAGE_SIZE_OPTIONS, type DataTableFeatures } from './data-table-utils'
+import {
+  createDataTableColumnHelper,
+  dataTableFeatures,
+  PAGE_SIZE_OPTIONS,
+  type DataTableFeatures,
+} from './data-table-utils'
 import { EmptyState } from './empty-state'
 import { ErrorState } from './error-state'
 
 const NO_ROWS: never[] = []
+const NO_SELECTION: RowSelectionState = {}
 
 function resolve<T>(updater: Updater<T>, previous: T): T {
   return typeof updater === 'function' ? (updater as (old: T) => T)(previous) : updater
@@ -67,6 +75,11 @@ interface DataTableProps<TData extends RowData> {
   emptyState?: ReactNode
   /** Accessible name for the table, e.g. "Products". */
   label: string
+  /** Pass both to add a checkbox column (selection is keyed by `getRowId`). */
+  rowSelection?: RowSelectionState
+  onRowSelectionChange?: (selection: RowSelectionState) => void
+  /** Accessible name for a row's checkbox, e.g. the product name. */
+  getRowLabel?: (row: TData) => string
 }
 
 /**
@@ -89,17 +102,57 @@ export function DataTable<TData extends RowData>({
   onRetry,
   emptyState,
   label,
+  rowSelection = NO_SELECTION,
+  onRowSelectionChange,
+  getRowLabel,
 }: DataTableProps<TData>) {
   const { t } = useTranslation()
   const { language } = useDirection()
+  const selectable = Boolean(onRowSelectionChange)
+
+  const allColumns = useMemo(() => {
+    if (!selectable) return columns
+    const helper = createDataTableColumnHelper<TData>()
+    const selectColumn = helper.display({
+      id: 'select',
+      enableSorting: false,
+      header: ({ table: current }) => (
+        <Checkbox
+          aria-label={t('table.selectAll')}
+          checked={
+            current.getIsAllPageRowsSelected()
+              ? true
+              : current.getIsSomePageRowsSelected()
+                ? 'indeterminate'
+                : false
+          }
+          onCheckedChange={(value) => current.toggleAllPageRowsSelected(value === true)}
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          aria-label={
+            getRowLabel
+              ? t('table.selectRowNamed', { name: getRowLabel(row.original) })
+              : t('table.selectRow')
+          }
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(value === true)}
+        />
+      ),
+    })
+    return [selectColumn, ...columns]
+  }, [columns, selectable, getRowLabel, t])
 
   const table = useTable({
     features: dataTableFeatures,
-    columns,
+    columns: allColumns,
     data: data ?? NO_ROWS,
     getRowId: getRowId ? (row) => getRowId(row) : undefined,
     rowCount,
-    state: { pagination, sorting },
+    state: { pagination, sorting, rowSelection },
+    onRowSelectionChange: (updater) => onRowSelectionChange?.(resolve(updater, rowSelection)),
+    enableRowSelection: selectable,
     onPaginationChange: (updater) => onPaginationChange(resolve(updater, pagination)),
     onSortingChange: (updater) => onSortingChange?.(resolve(updater, sorting)),
     manualPagination: true,
@@ -189,7 +242,7 @@ export function DataTable<TData extends RowData>({
               </TableRow>
             ) : (
               rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
                   {row.getAllCells().map((cell) => (
                     <TableCell key={cell.id}>
                       <table.FlexRender cell={cell} />
