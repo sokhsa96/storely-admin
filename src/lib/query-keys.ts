@@ -26,4 +26,13 @@ export const queryKeys = {
     detail: (id: string) => [...queryKeys.orders.all, 'detail', id] as const,
     pendingCount: () => [...queryKeys.orders.all, 'pending-count'] as const,
   },
+  customers: {
+    all: ['customers'] as const,
+    lists: () => [...queryKeys.customers.all, 'list'] as const,
+    list: (params: object) => [...queryKeys.customers.lists(), params] as const,
+    cities: () => [...queryKeys.customers.all, 'cities'] as const,
+    detail: (id: string) => [...queryKeys.customers.all, 'detail', id] as const,
+    orders: (id: string, params: object) =>
+      [...queryKeys.customers.all, 'orders', id, params] as const,
+  },
 } as const

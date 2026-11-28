@@ -203,6 +203,13 @@ export type Database = {
             foreignKeyName: "orders_customer_id_fkey"
             columns: ["customer_id"]
             isOneToOne: false
+            referencedRelation: "customer_stats"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id"]
           },
@@ -308,7 +315,28 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      customer_cities: {
+        Row: {
+          city: string | null
+        }
+        Relationships: []
+      }
+      customer_stats: {
+        Row: {
+          avg_order_value: number | null
+          city: string | null
+          created_at: string | null
+          email: string | null
+          first_order_at: string | null
+          full_name: string | null
+          id: string | null
+          last_order_at: string | null
+          orders_count: number | null
+          phone: string | null
+          total_spent: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       can_transition: {

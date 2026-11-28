@@ -164,7 +164,8 @@
     "money": "Enter an amount like 120 or 120.50.",
     "wholeNumber": "Enter a whole number (0 or more).",
     "positive": "Enter a number greater than 0.",
-    "slugFormat": "Use lowercase letters, numbers and single hyphens (e.g. oud-oils)."
+    "slugFormat": "Use lowercase letters, numbers and single hyphens (e.g. oud-oils).",
+    "phone": "Enter a valid phone number, e.g. +966 53 005 0776."
   },
   "unsavedChanges": {
     "title": "Discard unsaved changes?",
@@ -402,6 +403,77 @@
     },
     "errors": {
       "stale": "This order was just updated by someone else. The latest version is now shown."
+    }
+  },
+  "customers": {
+    "searchLabel": "Search customers",
+    "searchPlaceholder": "Search by name, email or phone…",
+    "filters": {
+      "city": "City",
+      "allCities": "All cities"
+    },
+    "columns": {
+      "name": "Customer",
+      "phone": "Phone",
+      "city": "City",
+      "orders": "Orders",
+      "totalSpent": "Total spent",
+      "lastOrder": "Last order"
+    },
+    "noOrdersYet": "No orders yet",
+    "view": "View {{name}}",
+    "empty": {
+      "title": "No customers yet",
+      "description": "Customers appear here when they place their first order."
+    },
+    "noMatches": {
+      "title": "No matching customers",
+      "description": "Try a different search or city."
+    },
+    "details": {
+      "crumb": "Customer details",
+      "since": "Customer since {{date}}"
+    },
+    "stats": {
+      "orders": "Total orders",
+      "totalSpent": "Total spent",
+      "avgOrder": "Average order",
+      "firstOrder": "First order",
+      "lastOrder": "Last order",
+      "cancelledNote": "Total spent and average order don't include cancelled orders."
+    },
+    "profile": {
+      "title": "Contact details"
+    },
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City"
+    },
+    "orders": {
+      "title": "Order history",
+      "empty": {
+        "title": "No orders yet",
+        "description": "This customer hasn't placed an order."
+      }
+    },
+    "edit": {
+      "button": "Edit profile",
+      "title": "Edit customer",
+      "description": "Update the customer's name, phone and city.",
+      "emailHint": "Email identifies the customer and can't be changed here.",
+      "saved": "Customer updated."
+    },
+    "deleteBlocked": "Customers with orders can't be deleted.",
+    "deleteDialog": {
+      "title": "Delete {{name}}?",
+      "description": "This permanently removes the customer. This can't be undone."
+    },
+    "deleted": "{{name}} was deleted.",
+    "notFound": {
+      "title": "Customer not found",
+      "description": "They may have been deleted."
     }
   }
 }

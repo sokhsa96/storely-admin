@@ -101,9 +101,23 @@ export const router = createBrowserRouter([
               {
                 path: 'customers',
                 handle: { crumb: 'nav.customers' } satisfies RouteHandle,
-                lazy: async () => ({
-                  Component: (await import('@/features/customers/customers-page')).CustomersPage,
-                }),
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => ({
+                      Component: (await import('@/features/customers/customers-page'))
+                        .CustomersPage,
+                    }),
+                  },
+                  {
+                    path: ':id',
+                    handle: { crumb: 'customers.details.crumb' } satisfies RouteHandle,
+                    lazy: async () => ({
+                      Component: (await import('@/features/customers/customer-details-page'))
+                        .CustomerDetailsPage,
+                    }),
+                  },
+                ],
               },
               {
                 path: 'team',

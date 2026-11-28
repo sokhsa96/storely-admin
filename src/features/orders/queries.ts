@@ -48,13 +48,15 @@ export function useOrder(id: string | undefined) {
 
 /**
  * A status change touches every orders query (lists, tab counts, the sidebar
- * badge) and, on cancel, product stock.
+ * badge), customer totals (cancelled orders don't count) and, on cancel,
+ * product stock.
  */
 function useInvalidateOrders() {
   const queryClient = useQueryClient()
   return () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.customers.all }),
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all }),
     ])
 }
