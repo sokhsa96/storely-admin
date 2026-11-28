@@ -1,5 +1,6 @@
 import type { Language } from '@/i18n/languages'
 import { AppError, toAppError } from '@/lib/errors'
+import { getStoragePath, imageExtension } from '@/lib/image-file'
 import { supabase } from '@/lib/supabase'
 import type { Tables } from '@/types/database'
 
@@ -114,20 +115,12 @@ export async function getProduct(id: string): Promise<Product> {
 
 /** Public URL → object path inside the bucket, or null if it isn't one of ours. */
 export function getImagePath(url: string): string | null {
-  const marker = `/storage/v1/object/public/${BUCKET}/`
-  const index = url.indexOf(marker)
-  return index === -1 ? null : decodeURIComponent(url.slice(index + marker.length))
-}
-
-const EXTENSIONS: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
+  return getStoragePath(url, BUCKET)
 }
 
 /** Uploads to `products/<product-id>/<timestamp>.<ext>` (PRD §5.6) and returns the public URL. */
 export async function uploadProductImage(productId: string, file: File): Promise<string> {
-  const path = `products/${productId}/${Date.now()}.${EXTENSIONS[file.type] ?? 'jpg'}`
+  const path = `products/${productId}/${Date.now()}.${imageExtension(file)}`
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     contentType: file.type,
     cacheControl: '31536000', // files are never overwritten (new name per upload)

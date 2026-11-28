@@ -30,6 +30,10 @@ export const queryKeys = {
     /** Overview widget; under `orders` so order changes refresh it. */
     recent: () => [...queryKeys.orders.all, 'recent'] as const,
   },
+  team: {
+    all: ['team'] as const,
+    list: () => [...queryKeys.team.all, 'list'] as const,
+  },
   /** Range-based analytics. Order changes invalidate these too. */
   overview: {
     all: ['overview'] as const,

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { toast } from 'sonner'
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { UserAvatar } from '@/components/shared/user-avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -16,14 +16,6 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useCurrentProfile, useSignOut } from '@/features/auth/queries'
 import { toAppError } from '@/lib/errors'
-
-function getInitials(name: string, email: string) {
-  const source = name.trim() || email
-  const parts = source.split(/\s+/).filter(Boolean)
-  const initials =
-    parts.length > 1 ? `${parts[0]?.[0] ?? ''}${parts[1]?.[0] ?? ''}` : source.slice(0, 2)
-  return initials.toUpperCase()
-}
 
 export function UserMenu() {
   const { t } = useTranslation()
@@ -51,10 +43,7 @@ export function UserMenu() {
           className="rounded-full"
           aria-label={t('header.userMenu')}
         >
-          <Avatar className="size-8">
-            {profile.avatar_url && <AvatarImage src={profile.avatar_url} alt="" />}
-            <AvatarFallback>{getInitials(profile.full_name, profile.email)}</AvatarFallback>
-          </Avatar>
+          <UserAvatar user={profile} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">

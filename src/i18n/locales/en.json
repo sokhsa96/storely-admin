@@ -165,7 +165,9 @@
     "wholeNumber": "Enter a whole number (0 or more).",
     "positive": "Enter a number greater than 0.",
     "slugFormat": "Use lowercase letters, numbers and single hyphens (e.g. oud-oils).",
-    "phone": "Enter a valid phone number, e.g. +966 53 005 0776."
+    "phone": "Enter a valid phone number, e.g. +966 53 005 0776.",
+    "imageType": "Use a JPG, PNG or WebP image.",
+    "imageSize": "The image must be 2 MB or smaller."
   },
   "unsavedChanges": {
     "title": "Discard unsaved changes?",
@@ -297,9 +299,7 @@
     "validation": {
       "skuFormat": "Use letters, numbers and single hyphens.",
       "skuTaken": "Another product already uses this SKU.",
-      "compareAtPrice": "Must be higher than the price.",
-      "imageType": "Use a JPG, PNG or WebP image.",
-      "imageSize": "The image must be 2 MB or smaller."
+      "compareAtPrice": "Must be higher than the price."
     },
     "errors": {
       "inOrders": "This product appears in orders, so it can't be deleted. Deactivate it instead."
@@ -538,6 +538,72 @@
       "left_other": "{{count}} left · alert at {{threshold}}",
       "viewAll": "View all products by stock",
       "empty": "Every active product is well stocked."
+    }
+  },
+  "team": {
+    "columns": {
+      "member": "Member",
+      "role": "Role",
+      "joined": "Joined"
+    },
+    "you": "You",
+    "empty": "No team members yet.",
+    "addMembers": {
+      "title": "Adding team members",
+      "description": "New members are created in the Supabase dashboard (Authentication → Users). They join as Staff, and you can make them Admin here. Email invites aren't available in this version."
+    },
+    "makeRole": {
+      "admin": "Make admin",
+      "staff": "Make staff"
+    },
+    "makeRoleFor": {
+      "admin": "Make admin: {{name}}",
+      "staff": "Make staff: {{name}}"
+    },
+    "lastAdmin": "The store must keep at least one admin. Make someone else an admin first.",
+    "confirm": {
+      "admin": {
+        "title": "Make {{name}} an admin?",
+        "description": "Admins can delete records and manage the team."
+      },
+      "staff": {
+        "title": "Make {{name}} staff?",
+        "description": "They'll no longer be able to delete records or manage the team.",
+        "self": "You'll lose admin rights right away, including access to this page."
+      }
+    },
+    "changed": {
+      "admin": "{{name}} is now an admin.",
+      "staff": "{{name}} is now staff."
+    }
+  },
+  "settings": {
+    "profile": {
+      "title": "Profile",
+      "description": "Your name and photo appear in the header and on the Team page.",
+      "name": "Full name",
+      "saved": "Profile saved."
+    },
+    "avatar": {
+      "upload": "Upload photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "hint": "JPG, PNG or WebP, up to 2 MB.",
+      "saving": "Saving photo…",
+      "updated": "Photo updated.",
+      "removed": "Photo removed."
+    },
+    "preferences": {
+      "title": "Preferences",
+      "description": "Saved on this device.",
+      "language": "Language",
+      "theme": "Theme"
+    },
+    "account": {
+      "title": "Account",
+      "description": "Your sign-in email and role. Admins change roles on the Team page.",
+      "email": "Email",
+      "role": "Role"
     }
   }
 }

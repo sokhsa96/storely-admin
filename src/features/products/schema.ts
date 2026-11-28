@@ -1,21 +1,15 @@
 import { z } from 'zod'
 
+import { validateImageFile } from '@/lib/image-file'
+
 /**
  * Product form schema. Inputs are strings (what <input> gives us); the schema
  * trims, converts and validates them into the shape the database expects.
  * Messages are i18n keys.
  */
 
-export const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
-export const MAX_IMAGE_BYTES = 2 * 1024 * 1024
-
-/** Returns an i18n error key, or null when the file is acceptable. */
-export function validateImageFile(file: File): string | null {
-  if (!(IMAGE_TYPES as readonly string[]).includes(file.type))
-    return 'products.validation.imageType'
-  if (file.size > MAX_IMAGE_BYTES) return 'products.validation.imageSize'
-  return null
-}
+// Shared with avatars; re-exported so product code keeps one import site.
+export { IMAGE_TYPES, MAX_IMAGE_BYTES, validateImageFile } from '@/lib/image-file'
 
 /** `abort` stops further checks on an empty value, so it reports "required" only. */
 const REQUIRED = { error: 'validation.required', abort: true } as const

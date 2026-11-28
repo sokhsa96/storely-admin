@@ -97,9 +97,9 @@ describe('validateImageFile', () => {
 
   it('rejects other types and large files', () => {
     expect(validateImageFile(new File(['x'], 'a.gif', { type: 'image/gif' }))).toBe(
-      'products.validation.imageType',
+      'validation.imageType',
     )
     const big = new File([new Uint8Array(2 * 1024 * 1024 + 1)], 'a.png', { type: 'image/png' })
-    expect(validateImageFile(big)).toBe('products.validation.imageSize')
+    expect(validateImageFile(big)).toBe('validation.imageSize')
   })
 })
