@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import * as authApi from '@/features/auth/api'
 import { AppError } from '@/lib/errors'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 
 import { LoginForm } from './login-form'
@@ -75,5 +76,13 @@ describe('LoginForm', () => {
     expect(password).toHaveAttribute('type', 'text')
     await user.click(screen.getByRole('button', { name: 'Hide password' }))
     expect(password).toHaveAttribute('type', 'password')
+  })
+
+  it('has no detectable accessibility problems, also with errors shown', async () => {
+    const { user, container } = renderWithProviders(<LoginForm />)
+    await expectNoAxeViolations(container)
+    await user.click(screen.getByRole('button', { name: 'Sign in' }))
+    await screen.findByText('Enter your email.')
+    await expectNoAxeViolations(container)
   })
 })

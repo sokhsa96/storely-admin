@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import * as teamApi from '@/features/team/api'
 import { AppError } from '@/lib/errors'
 import { mockSignedIn, TEST_PROFILES } from '@/test/auth'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 
 import { TeamPage } from './team-page'
@@ -143,5 +144,11 @@ describe('TeamPage', () => {
     vi.mocked(teamApi.listTeam).mockResolvedValue([ME])
     await user.click(retry)
     expect(await screen.findByText('Sohaib Khaled')).toBeInTheDocument()
+  })
+
+  it('has no detectable accessibility problems', async () => {
+    const { container } = setup([ME, STAFF])
+    await rowFor('Noura Al-Harbi')
+    await expectNoAxeViolations(container)
   })
 })

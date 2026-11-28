@@ -80,7 +80,20 @@ interface DataTableProps<TData extends RowData> {
   onRowSelectionChange?: (selection: RowSelectionState) => void
   /** Accessible name for a row's checkbox, e.g. the product name. */
   getRowLabel?: (row: TData) => string
+  /**
+   * Column that stays visible while the table scrolls sideways on small
+   * screens (PRD §7.4). Defaults to the first column after the checkbox.
+   */
+  stickyColumnId?: string
 }
+
+/*
+ * Sticky cells need an opaque background, or scrolled content shows through.
+ * The row's own hover/selected tints are translucent, so they're mixed onto
+ * the card colour here to look the same as the rest of the row.
+ */
+const STICKY_CELL =
+  'sticky start-0 z-10 bg-card [tr:hover>&]:bg-[color-mix(in_oklab,var(--color-muted)_50%,var(--color-card))] [tr[data-state=selected]>&]:bg-muted'
 
 /**
  * Server-driven table: the parent owns page and sort (usually in the URL via
@@ -105,6 +118,7 @@ export function DataTable<TData extends RowData>({
   rowSelection = NO_SELECTION,
   onRowSelectionChange,
   getRowLabel,
+  stickyColumnId,
 }: DataTableProps<TData>) {
   const { t } = useTranslation()
   const { language } = useDirection()
@@ -165,6 +179,9 @@ export function DataTable<TData extends RowData>({
   const rows = table.getRowModel().rows
   const columnCount = table.getAllLeafColumns().length
   const pageCount = Math.max(table.getPageCount(), 1)
+  const stickyId =
+    stickyColumnId ?? table.getAllLeafColumns().find((column) => column.id !== 'select')?.id
+  const stickyClass = (columnId: string) => (columnId === stickyId ? STICKY_CELL : undefined)
 
   if (error && !data) {
     return <ErrorState error={error} onRetry={onRetry} />
@@ -193,6 +210,7 @@ export function DataTable<TData extends RowData>({
                   return (
                     <TableHead
                       key={header.id}
+                      className={stickyClass(header.column.id)}
                       aria-sort={
                         sorted === 'asc'
                           ? 'ascending'
@@ -244,7 +262,7 @@ export function DataTable<TData extends RowData>({
               rows.map((row) => (
                 <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
                   {row.getAllCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className={stickyClass(cell.column.id)}>
                       <table.FlexRender cell={cell} />
                     </TableCell>
                   ))}

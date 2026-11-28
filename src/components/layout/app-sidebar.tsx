@@ -43,20 +43,21 @@ export function AppSidebar() {
 
   return (
     <Sidebar side={isRtl ? 'right' : 'left'} collapsible="icon" mobileTitle={t('nav.label')}>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton size="lg" asChild>
-              <NavLink to="/" onClick={() => isMobile && setOpenMobile(false)}>
-                <Logo />
-              </NavLink>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
+      {/* One nav landmark around the home link and the menu, so nothing in the sidebar sits outside a landmark. */}
+      <nav aria-label={t('nav.label')} className="flex min-h-0 flex-1 flex-col">
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="lg" asChild>
+                <NavLink to="/" onClick={() => isMobile && setOpenMobile(false)}>
+                  <Logo />
+                </NavLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
 
-      <SidebarContent>
-        <nav aria-label={t('nav.label')}>
+        <SidebarContent>
           <SidebarGroup>
             <SidebarGroupContent>
               <SidebarMenu>
@@ -89,8 +90,8 @@ export function AppSidebar() {
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-        </nav>
-      </SidebarContent>
+        </SidebarContent>
+      </nav>
 
       <SidebarRail aria-label={t('header.toggleSidebar')} title={t('header.toggleSidebar')} />
     </Sidebar>

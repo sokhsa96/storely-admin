@@ -52,7 +52,13 @@ export function RevenueChart({ data }: { data: readonly SalesDay[] }) {
     <>
       <div aria-hidden="true">
         <ChartContainer config={config} className="aspect-auto h-64 w-full">
-          <AreaChart data={[...data]} margin={{ top: 8, left: 4, right: 4, bottom: 0 }}>
+          <AreaChart
+            data={[...data]}
+            margin={{ top: 8, left: 4, right: 4, bottom: 0 }}
+            // The wrapper is aria-hidden (the sr-only table is the accessible version), so the
+            // SVG must not be focusable either: a hidden tab stop confuses keyboard users.
+            accessibilityLayer={false}
+          >
             <defs>
               <linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="var(--color-revenue)" stopOpacity={0.35} />

@@ -60,7 +60,8 @@ export function OrdersByStatusChart({ data }: { data: readonly StatusCount[] }) 
           <span className="text-xs text-muted-foreground">{t('overview.status.ordersLabel')}</span>
         </div>
         <ChartContainer config={config} className="aspect-square w-full">
-          <PieChart>
+          {/* Not focusable: see the note in revenue-chart.tsx. */}
+          <PieChart accessibilityLayer={false}>
             <ChartTooltip content={<StatusTooltip />} />
             <Pie
               data={slices}
@@ -71,6 +72,7 @@ export function OrdersByStatusChart({ data }: { data: readonly StatusCount[] }) 
               paddingAngle={slices.length > 1 ? 2 : 0}
               strokeWidth={0}
               isAnimationActive={false}
+              rootTabIndex={-1}
             >
               {slices.map((item) => (
                 <Cell key={item.status} fill={statusColor(item.status)} />

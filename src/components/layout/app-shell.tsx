@@ -4,6 +4,7 @@ import { Outlet } from 'react-router'
 
 import { FullPageLoader } from '@/components/shared/full-page-loader'
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+import { useFocusOnNavigate } from '@/hooks/use-focus-on-navigate'
 import { useUiStore } from '@/stores/ui-store'
 
 import { AppHeader } from './app-header'
@@ -27,6 +28,7 @@ export function AppShell() {
   const sidebarOpen = useUiStore((state) => state.sidebarOpen)
   const setSidebarOpen = useUiStore((state) => state.setSidebarOpen)
   useDocumentTitle()
+  const mainRef = useFocusOnNavigate<HTMLElement>()
 
   return (
     <SidebarProvider open={sidebarOpen} onOpenChange={setSidebarOpen}>
@@ -40,6 +42,7 @@ export function AppShell() {
       <SidebarInset className="min-w-0">
         <AppHeader />
         <main
+          ref={mainRef}
           id="main-content"
           tabIndex={-1}
           className="flex min-w-0 flex-1 flex-col p-4 outline-none md:p-6"

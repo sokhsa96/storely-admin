@@ -17,7 +17,8 @@ export function PageHeader({ title, description, meta, actions, className }: Pag
   return (
     <div
       className={cn(
-        'mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between',
+        // flex-wrap: when the sidebar is open on a tablet, wide actions drop under the title instead of overflowing.
+        'mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between',
         className,
       )}
     >

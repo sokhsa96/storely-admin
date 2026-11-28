@@ -37,13 +37,13 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="rounded-full"
-          aria-label={t('header.userMenu')}
-        >
+        {/*
+          sr-only text instead of aria-label: the (hidden) initials are the
+          visible content, and an aria-label would override it (WCAG 2.5.3).
+        */}
+        <Button variant="ghost" size="icon" className="rounded-full">
           <UserAvatar user={profile} />
+          <span className="sr-only">{t('header.userMenu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">

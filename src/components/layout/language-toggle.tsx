@@ -6,7 +6,9 @@ import { useUiStore } from '@/stores/ui-store'
 
 /**
  * Switches between Arabic and English. The visible label is the *other*
- * language written in its own script ("العربية" / "English").
+ * language written in its own script ("العربية" / "English"). The hidden
+ * prefix completes the accessible name without replacing the visible text,
+ * so voice-control users can say what they see (WCAG 2.5.3).
  */
 export function LanguageToggle() {
   const { t } = useTranslation()
@@ -15,13 +17,9 @@ export function LanguageToggle() {
   const next = language === 'ar' ? 'en' : 'ar'
 
   return (
-    <Button
-      variant="ghost"
-      size="sm"
-      onClick={() => setLanguage(next)}
-      aria-label={t('header.switchLanguage')}
-    >
+    <Button variant="ghost" size="sm" onClick={() => setLanguage(next)}>
       <LanguagesIcon aria-hidden="true" />
+      <span className="sr-only">{t('header.switchLanguageTo')} </span>
       <span lang={next}>{next === 'ar' ? 'العربية' : 'English'}</span>
     </Button>
   )

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import * as overviewApi from '@/features/overview/api'
 import { addDays, storeToday } from '@/lib/store-time'
 import { mockSignedIn } from '@/test/auth'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 
 import { OverviewPage } from './overview-page'
@@ -202,5 +203,13 @@ describe('OverviewPage', () => {
     vi.mocked(overviewApi.getTopProducts).mockResolvedValue([])
     await user.click(retry)
     expect(await within(topProducts).findByText('No sales in this period.')).toBeInTheDocument()
+  })
+
+  it('has no detectable accessibility problems', async () => {
+    const { container } = setup()
+    await screen.findByRole('region', { name: 'Key figures' })
+    await screen.findByRole('link', { name: 'Cambodian Oud Intense' })
+    await screen.findByRole('link', { name: 'Silk Musk' })
+    await expectNoAxeViolations(container)
   })
 })

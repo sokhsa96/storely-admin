@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as authApi from '@/features/auth/api'
 import * as settingsApi from '@/features/settings/api'
 import { mockSignedIn } from '@/test/auth'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 import { useUiStore } from '@/stores/ui-store'
 
@@ -99,5 +100,11 @@ describe('SettingsPage', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Log out' }))
     await waitFor(() => expect(vi.mocked(authApi.signOut)).toHaveBeenCalled())
+  })
+
+  it('has no detectable accessibility problems', async () => {
+    const { container } = setup()
+    await screen.findByText('staff@storely.demo')
+    await expectNoAxeViolations(container)
   })
 })

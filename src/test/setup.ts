@@ -48,6 +48,10 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 }
 
+// jsdom has no canvas. axe-core probes it (for icon fonts) and copes with null,
+// but jsdom logs a "Not implemented" warning on every call without this stub.
+HTMLCanvasElement.prototype.getContext = () => null
+
 afterEach(async () => {
   cleanup()
   // Restores each vi.fn() to the default implementation above.

@@ -252,6 +252,7 @@ export function ProductsPage() {
           rowCount={count}
           getRowId={getRowId}
           getRowLabel={(product) => localizedName(product, language)}
+          stickyColumnId="name"
           pagination={{ pageIndex: params.page - 1, pageSize: params.pageSize }}
           onPaginationChange={({ pageIndex, pageSize }) =>
             setUrlState({ page: pageIndex + 1, size: pageSize })

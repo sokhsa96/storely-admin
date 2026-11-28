@@ -189,6 +189,21 @@ function Sidebar({
             } as React.CSSProperties
           }
           side={side}
+          // Local change: the Sheet is opened from state, not a Dialog.Trigger, so Radix
+          // has nowhere to return focus on close and it fell to <body>. Send it back to
+          // the header's toggle button (WCAG 2.4.3), unless something else already has
+          // focus (after picking a page, the app shell has focused <main>).
+          onCloseAutoFocus={(event) => {
+            event.preventDefault()
+            const active = document.activeElement
+            const focusIsLost =
+              !active ||
+              active === document.body ||
+              (event.currentTarget instanceof Node && event.currentTarget.contains(active))
+            if (focusIsLost) {
+              document.querySelector<HTMLElement>('[data-sidebar="trigger"]')?.focus()
+            }
+          }}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{mobileTitle}</SheetTitle>

@@ -5,6 +5,7 @@ import * as categoriesApi from '@/features/categories/api'
 import * as productsApi from '@/features/products/api'
 import { queryKeys } from '@/lib/query-keys'
 import { mockSignedIn } from '@/test/auth'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 
 import { ProductsPage } from './products-page'
@@ -115,5 +116,11 @@ describe('ProductsPage', () => {
     expect(await screen.findByText('No products match your filters')).toBeInTheDocument()
     await user.click(screen.getAllByRole('button', { name: 'Clear filters' }).at(-1) as HTMLElement)
     await waitFor(() => expect(router.state.location.search).toBe(''))
+  })
+
+  it('has no detectable accessibility problems', async () => {
+    const { container } = setup('admin')
+    await screen.findByRole('link', { name: 'Royal Oud' })
+    await expectNoAxeViolations(container)
   })
 })

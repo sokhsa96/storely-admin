@@ -6,6 +6,7 @@ import * as ordersApi from '@/features/orders/api'
 import { AppError } from '@/lib/errors'
 import { queryKeys } from '@/lib/query-keys'
 import { mockSignedIn } from '@/test/auth'
+import { expectNoAxeViolations } from '@/test/axe'
 import { renderWithProviders } from '@/test/utils'
 import type { AppRole, OrderStatus } from '@/types'
 
@@ -199,5 +200,11 @@ describe('OrderDetailsPage', () => {
 
     expect(await screen.findByText('Order not found')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back to Orders' })).toHaveAttribute('href', '/orders')
+  })
+
+  it('has no detectable accessibility problems', async () => {
+    const { container } = setup('pending', 'admin')
+    await screen.findByRole('heading', { name: 'Order #10042' })
+    await expectNoAxeViolations(container)
   })
 })
