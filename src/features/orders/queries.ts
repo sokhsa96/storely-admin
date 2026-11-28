@@ -57,6 +57,7 @@ function useInvalidateOrders() {
     Promise.all([
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all }),
       queryClient.invalidateQueries({ queryKey: queryKeys.customers.all }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.overview.all }),
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all }),
     ])
 }

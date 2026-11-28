@@ -1,4 +1,5 @@
 import { AppError, toAppError } from '@/lib/errors'
+import { addDays, startOfStoreDay } from '@/lib/store-time'
 import { supabase } from '@/lib/supabase'
 import type { OrderStatus } from '@/types'
 
@@ -17,27 +18,7 @@ export async function getPendingOrdersCount(): Promise<number> {
 }
 
 // -----------------------------------------------------------------------------
-// Date filters (search parsing lives in ./search.ts)
-// -----------------------------------------------------------------------------
-
-/**
- * The store runs on Riyadh time (`STORE_TIME_ZONE`), which is UTC+3 all year
- * (no daylight saving), so a store day starts at `T00:00:00+03:00`.
- */
-const STORE_UTC_OFFSET = '+03:00'
-
-function startOfStoreDay(day: string) {
-  return `${day}T00:00:00${STORE_UTC_OFFSET}`
-}
-
-function nextDay(day: string) {
-  const date = new Date(`${day}T00:00:00Z`)
-  date.setUTCDate(date.getUTCDate() + 1)
-  return date.toISOString().slice(0, 10)
-}
-
-// -----------------------------------------------------------------------------
-// List
+// List (search parsing lives in ./search.ts)
 // -----------------------------------------------------------------------------
 
 /** `!inner` lets customer filters narrow the orders. Every order has a customer, so no rows are lost. */
@@ -92,7 +73,7 @@ function buildOrdersQuery(filters: OrderFilters, status: OrderStatus | '', head:
   }
 
   if (filters.from) query = query.gte('created_at', startOfStoreDay(filters.from))
-  if (filters.to) query = query.lt('created_at', startOfStoreDay(nextDay(filters.to)))
+  if (filters.to) query = query.lt('created_at', startOfStoreDay(addDays(filters.to, 1)))
   return query
 }
 

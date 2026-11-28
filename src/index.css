@@ -93,6 +93,12 @@
   --chart-3: oklch(0.5 0.08 160);
   --chart-4: oklch(0.45 0.09 300);
   --chart-5: oklch(0.6 0.12 20);
+  /* Order status colors for charts: the same hues as the status badges. */
+  --status-pending: oklch(0.77 0.16 70);
+  --status-processing: oklch(0.68 0.15 237);
+  --status-shipped: oklch(0.61 0.22 293);
+  --status-delivered: oklch(0.6 0.13 163);
+  --status-cancelled: oklch(0.71 0.01 260);
   --radius: 0.625rem;
   --sidebar: oklch(0.98 0.006 75);
   --sidebar-foreground: oklch(0.18 0.01 60);
@@ -129,6 +135,11 @@
   --chart-3: oklch(0.7 0.1 160);
   --chart-4: oklch(0.7 0.11 300);
   --chart-5: oklch(0.72 0.14 20);
+  --status-pending: oklch(0.83 0.16 84);
+  --status-processing: oklch(0.75 0.14 233);
+  --status-shipped: oklch(0.7 0.18 293);
+  --status-delivered: oklch(0.7 0.15 162);
+  --status-cancelled: oklch(0.55 0.01 260);
   --sidebar: oklch(0.19 0.01 60);
   --sidebar-foreground: oklch(0.97 0.005 75);
   --sidebar-primary: oklch(0.78 0.12 70);

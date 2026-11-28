@@ -1,6 +1,7 @@
 import type { SortingState } from '@tanstack/react-table'
 
 import { normalizePageSize, parseSort, serializeSort } from '@/components/shared/data-table-utils'
+import { readDay } from '@/lib/store-time'
 import type { OrderStatus } from '@/types'
 
 import { isOrderStatus } from './status'
@@ -20,15 +21,6 @@ export const ORDER_LIST_DEFAULTS = {
 }
 
 export type OrderListUrlState = typeof ORDER_LIST_DEFAULTS
-
-const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
-
-/** A real calendar day as `yyyy-MM-dd`, or '' (rejects e.g. `2026-02-31`). */
-export function readDay(value: string): string {
-  if (!DAY_PATTERN.test(value)) return ''
-  const date = new Date(`${value}T00:00:00Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value) ? value : ''
-}
 
 /** Validates raw URL values (they can be anything a user types). */
 export function readOrderListState(state: OrderListUrlState) {

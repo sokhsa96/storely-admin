@@ -5,6 +5,7 @@ import {
   formatDate,
   formatDay,
   formatDayRange,
+  formatDayShort,
   formatNumber,
   formatPercentChange,
   formatRelativeTime,
@@ -34,6 +35,7 @@ describe('format', () => {
 
   it('formats calendar days without shifting them across time zones', () => {
     expect(formatDay('2026-11-01', 'en')).toBe('Nov 1, 2026')
+    expect(formatDayShort('2026-11-01', 'en')).toBe('Nov 1')
     // Intl puts thin spaces around the dash.
     expect(formatDayRange('2026-11-01', '2026-11-26', 'en')).toMatch(/^Nov 1\s–\s26, 2026$/)
     expect(formatDayRange('2026-10-30', '2026-11-02', 'ar')).not.toMatch(/[٠-٩]/)

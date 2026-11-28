@@ -17,6 +17,8 @@ export const queryKeys = {
     lists: () => [...queryKeys.products.all, 'list'] as const,
     list: (params: object) => [...queryKeys.products.lists(), params] as const,
     detail: (id: string) => [...queryKeys.products.all, 'detail', id] as const,
+    /** Overview widget; under `products` so product changes refresh it. */
+    lowStock: () => [...queryKeys.products.all, 'low-stock'] as const,
   },
   orders: {
     all: ['orders'] as const,
@@ -25,6 +27,17 @@ export const queryKeys = {
     statusCounts: (filters: object) => [...queryKeys.orders.all, 'status-counts', filters] as const,
     detail: (id: string) => [...queryKeys.orders.all, 'detail', id] as const,
     pendingCount: () => [...queryKeys.orders.all, 'pending-count'] as const,
+    /** Overview widget; under `orders` so order changes refresh it. */
+    recent: () => [...queryKeys.orders.all, 'recent'] as const,
+  },
+  /** Range-based analytics. Order changes invalidate these too. */
+  overview: {
+    all: ['overview'] as const,
+    stats: (range: object) => [...queryKeys.overview.all, 'stats', range] as const,
+    sales: (range: object) => [...queryKeys.overview.all, 'sales', range] as const,
+    newCustomers: (range: object) => [...queryKeys.overview.all, 'new-customers', range] as const,
+    byStatus: (range: object) => [...queryKeys.overview.all, 'by-status', range] as const,
+    topProducts: (range: object) => [...queryKeys.overview.all, 'top-products', range] as const,
   },
   customers: {
     all: ['customers'] as const,

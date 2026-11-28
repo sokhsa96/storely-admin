@@ -95,6 +95,15 @@ export function formatDay(day: string, language: Language) {
   }).format(dayToUtcDate(day))
 }
 
+/** "Nov 26" for a `yyyy-MM-dd` day: short labels like chart axis ticks. */
+export function formatDayShort(day: string, language: Language) {
+  return new Intl.DateTimeFormat(INTL_LOCALES[language], {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(dayToUtcDate(day))
+}
+
 /** "Nov 1 – 26, 2026" for two `yyyy-MM-dd` days. */
 export function formatDayRange(from: string, to: string, language: Language) {
   return new Intl.DateTimeFormat(INTL_LOCALES[language], {

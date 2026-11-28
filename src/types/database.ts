@@ -392,6 +392,13 @@ export type Database = {
           revenue: number
         }[]
       }
+      get_new_customers_by_day: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          customers: number
+          day: string
+        }[]
+      }
       get_orders_by_status: {
         Args: { p_from: string; p_to: string }
         Returns: {

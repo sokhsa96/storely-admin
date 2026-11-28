@@ -475,5 +475,69 @@
       "title": "Customer not found",
       "description": "They may have been deleted."
     }
+  },
+  "overview": {
+    "viewAll": "View all",
+    "range": {
+      "label": "Date range",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "month": "This month",
+      "custom": "Custom range",
+      "customLabel": "Custom dates",
+      "summary_one": "{{range}} · compared with the previous day",
+      "summary_other": "{{range}} · compared with the previous {{count}} days"
+    },
+    "kpi": {
+      "label": "Key figures",
+      "revenue": "Revenue",
+      "orders": "Orders",
+      "avgOrder": "Average order value",
+      "newCustomers": "New customers",
+      "vsPrevious": "vs previous period",
+      "noPrevious": "No data for the previous period",
+      "trend": {
+        "up": "Up",
+        "down": "Down",
+        "flat": "No change"
+      }
+    },
+    "revenue": {
+      "title": "Revenue",
+      "description": "Revenue per day, excluding cancelled orders.",
+      "series": "Revenue",
+      "day": "Day",
+      "tableCaption": "Revenue and orders per day"
+    },
+    "status": {
+      "title": "Orders by status",
+      "description": "Orders placed in this period, by current status.",
+      "ordersLabel": "orders",
+      "empty": "No orders in this period."
+    },
+    "topProducts": {
+      "title": "Top products",
+      "description": "Best sellers by revenue in this period.",
+      "units_one": "{{count}} unit sold",
+      "units_other": "{{count}} units sold",
+      "empty": "No sales in this period."
+    },
+    "recentOrders": {
+      "title": "Recent orders",
+      "description": "The latest orders, newest first.",
+      "viewAll": "View all orders",
+      "empty": "No orders yet."
+    },
+    "lowStock": {
+      "title": "Low stock",
+      "hint": "Active products at or below their alert level.",
+      "description_one": "{{count}} active product needs restocking.",
+      "description_other": "{{count}} active products need restocking.",
+      "left_one": "{{count}} left · alert at {{threshold}}",
+      "left_other": "{{count}} left · alert at {{threshold}}",
+      "viewAll": "View all products by stock",
+      "empty": "Every active product is well stocked."
+    }
   }
 }

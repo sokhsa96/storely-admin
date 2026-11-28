@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { ORDER_LIST_DEFAULTS, readDay, readOrderListState } from './list-params'
+import { ORDER_LIST_DEFAULTS, readOrderListState } from './list-params'
 
 describe('readOrderListState', () => {
   it('uses newest first by default', () => {
@@ -42,14 +42,5 @@ describe('readOrderListState', () => {
       from: '2026-11-01',
       to: '2026-11-20',
     })
-  })
-})
-
-describe('readDay', () => {
-  it('keeps real calendar days only', () => {
-    expect(readDay('2026-11-26')).toBe('2026-11-26')
-    expect(readDay('2026-02-31')).toBe('')
-    expect(readDay('26/11/2026')).toBe('')
-    expect(readDay('')).toBe('')
   })
 })
