@@ -307,5 +307,101 @@
       "title": "Product not found",
       "description": "It may have been deleted."
     }
+  },
+  "dateRange": {
+    "since": "Since {{date}}",
+    "until": "Until {{date}}",
+    "clear": "Clear dates",
+    "apply": "Apply"
+  },
+  "orders": {
+    "searchPlaceholder": "Order number, customer name or email",
+    "searchLabel": "Search orders",
+    "filters": {
+      "date": "Order date"
+    },
+    "columns": {
+      "number": "Order",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "status": "Status"
+    },
+    "view": "View order {{number}}",
+    "noMatches": {
+      "title": "No matching orders",
+      "description": "Try a different search, status or date range."
+    },
+    "empty": {
+      "title": "No orders yet",
+      "description": "Orders placed in the store will show up here."
+    },
+    "details": {
+      "crumb": "Order details",
+      "title": "Order {{number}}",
+      "placedOn": "Placed on {{date}}",
+      "items": "Items",
+      "product": "Product",
+      "unitPrice": "Unit price",
+      "quantity": "Qty",
+      "lineTotal": "Line total",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "freeShipping": "Free",
+      "total": "Total"
+    },
+    "customer": {
+      "title": "Customer",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "view": "View customer"
+    },
+    "shipping": {
+      "title": "Shipping",
+      "city": "City",
+      "address": "Address",
+      "notes": "Notes",
+      "noNotes": "No notes"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "placed": "Order placed",
+      "changed": "Status changed to",
+      "by": "by {{name}}",
+      "bySystem": "by the store"
+    },
+    "actions": {
+      "cancel": "Cancel order",
+      "advance": {
+        "processing": "Start processing",
+        "shipped": "Mark as shipped",
+        "delivered": "Mark as delivered"
+      },
+      "more": "More actions",
+      "print": "Print invoice",
+      "delete": "Delete order"
+    },
+    "statusChanged": "Order {{number}} is now {{status}}.",
+    "cancelled": "Order {{number}} was cancelled and its items are back in stock.",
+    "deleted": "Order {{number}} was deleted.",
+    "cancelDialog": {
+      "title": "Cancel order {{number}}?",
+      "description": "The items go back into stock. A cancelled order can't be reopened.",
+      "keep": "Keep order"
+    },
+    "deleteDialog": {
+      "title": "Delete order {{number}}?",
+      "description": "This permanently removes the order, its items and its timeline. Stock is not restored, so cancel the order first if the items should go back on sale."
+    },
+    "notFound": {
+      "title": "Order not found",
+      "description": "This order doesn't exist or was deleted."
+    },
+    "errors": {
+      "stale": "This order was just updated by someone else. The latest version is now shown."
+    }
   }
 }

@@ -5,13 +5,15 @@ import { cn } from '@/lib/utils'
 interface PageHeaderProps {
   title: string
   description?: string
+  /** Shown next to the title, outside the h1 (e.g. a status badge). */
+  meta?: ReactNode
   /** Buttons on the end side, e.g. "Add product". */
   actions?: ReactNode
   className?: string
 }
 
 /** The page's h1, an optional description and actions. One per page. */
-export function PageHeader({ title, description, actions, className }: PageHeaderProps) {
+export function PageHeader({ title, description, meta, actions, className }: PageHeaderProps) {
   return (
     <div
       className={cn(
@@ -20,10 +22,13 @@ export function PageHeader({ title, description, actions, className }: PageHeade
       )}
     >
       <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+          {meta}
+        </div>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2 print:hidden">{actions}</div>}
     </div>
   )
 }

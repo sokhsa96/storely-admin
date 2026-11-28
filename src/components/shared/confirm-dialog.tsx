@@ -19,6 +19,8 @@ interface ConfirmDialogProps {
   title: string
   description?: ReactNode
   confirmLabel?: string
+  /** Defaults to "Cancel". Change it when the action itself is a cancel ("Keep order"). */
+  cancelLabel?: string
   /** Red confirm button for deletes and other destructive actions. */
   destructive?: boolean
   isPending?: boolean
@@ -35,6 +37,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  cancelLabel,
   destructive = false,
   isPending = false,
   onConfirm,
@@ -49,7 +52,9 @@ export function ConfirmDialog({
           {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isPending}>{t('common.cancel')}</AlertDialogCancel>
+          <AlertDialogCancel disabled={isPending}>
+            {cancelLabel ?? t('common.cancel')}
+          </AlertDialogCancel>
           <AlertDialogAction
             variant={destructive ? 'destructive' : 'default'}
             disabled={isPending}

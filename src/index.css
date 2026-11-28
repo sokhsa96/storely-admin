@@ -150,3 +150,28 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/*
+ * Print (the order invoice, PRD §6.6): hide the app chrome and print in light
+ * colors even from dark mode, since paper is white and backgrounds are usually
+ * not printed.
+ */
+@media print {
+  [data-slot='sidebar'],
+  [data-slot='sidebar-gap'],
+  [data-slot='sidebar-container'],
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+
+  .dark {
+    color-scheme: light;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.18 0.01 60);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.18 0.01 60);
+    --muted: oklch(0.96 0.005 75);
+    --muted-foreground: oklch(0.45 0.015 60);
+    --border: oklch(0.88 0.01 75);
+  }
+}

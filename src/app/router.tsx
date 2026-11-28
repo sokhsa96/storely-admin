@@ -81,9 +81,22 @@ export const router = createBrowserRouter([
               {
                 path: 'orders',
                 handle: { crumb: 'nav.orders' } satisfies RouteHandle,
-                lazy: async () => ({
-                  Component: (await import('@/features/orders/orders-page')).OrdersPage,
-                }),
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => ({
+                      Component: (await import('@/features/orders/orders-page')).OrdersPage,
+                    }),
+                  },
+                  {
+                    path: ':id',
+                    handle: { crumb: 'orders.details.crumb' } satisfies RouteHandle,
+                    lazy: async () => ({
+                      Component: (await import('@/features/orders/order-details-page'))
+                        .OrderDetailsPage,
+                    }),
+                  },
+                ],
               },
               {
                 path: 'customers',

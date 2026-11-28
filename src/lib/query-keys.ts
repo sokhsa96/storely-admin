@@ -20,6 +20,10 @@ export const queryKeys = {
   },
   orders: {
     all: ['orders'] as const,
+    lists: () => [...queryKeys.orders.all, 'list'] as const,
+    list: (params: object) => [...queryKeys.orders.lists(), params] as const,
+    statusCounts: (filters: object) => [...queryKeys.orders.all, 'status-counts', filters] as const,
+    detail: (id: string) => [...queryKeys.orders.all, 'detail', id] as const,
     pendingCount: () => [...queryKeys.orders.all, 'pending-count'] as const,
   },
 } as const

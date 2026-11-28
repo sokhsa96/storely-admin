@@ -3,6 +3,8 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   formatCurrency,
   formatDate,
+  formatDay,
+  formatDayRange,
   formatNumber,
   formatPercentChange,
   formatRelativeTime,
@@ -28,6 +30,13 @@ describe('format', () => {
     // 22:30 UTC is already the next day in Riyadh (UTC+3).
     expect(formatDate('2026-11-25T22:30:00Z', 'en')).toBe('Nov 26, 2026')
     expect(formatDate('2026-11-25T22:30:00Z', 'ar')).toContain('26')
+  })
+
+  it('formats calendar days without shifting them across time zones', () => {
+    expect(formatDay('2026-11-01', 'en')).toBe('Nov 1, 2026')
+    // Intl puts thin spaces around the dash.
+    expect(formatDayRange('2026-11-01', '2026-11-26', 'en')).toMatch(/^Nov 1\s–\s26, 2026$/)
+    expect(formatDayRange('2026-10-30', '2026-11-02', 'ar')).not.toMatch(/[٠-٩]/)
   })
 
   it('formats relative time per language', () => {
